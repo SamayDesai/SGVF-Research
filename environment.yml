@@ -1,0 +1,23 @@
+name: diffusion
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - matplotlib
+  - scipy
+  - pandas
+  - scikit-learn
+  - jupyter
+  - pip:
+      - torch
+      - torchvision
+      - torchaudio
+      - gymnasium
+      - seaborn
+      - tqdm
+      - pyyaml
+      - cloudpickle
