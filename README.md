@@ -119,11 +119,7 @@ python -m scripts.train_tangent [OPTIONS]
 
 ### 3. Run Path-Following Simulation (`scripts/path_following.py`)
 
-Loads `saved_model/<taskname>/score.pth` and `saved_model/<taskname>/tangent.pth` and integrates agent trajectories under the normalized combined guiding vector field:
-
-$$u(x) = \frac{\lambda \, \hat{s}_\theta(x) + (1 - \lambda) \, \tau_\theta(x)}{\|\lambda \, \hat{s}_\theta(x) + (1 - \lambda) \, \tau_\theta(x)\|}, \qquad v_k = \mu \, v_{k-1} + (1 - \mu) \, u(x_k), \qquad x_{k+1} = x_k + \Delta t \, v_k$$
-
-where $\hat{s}_\theta(x)$ is the normalized score field scaled by $\tanh(\text{score\_gain} \cdot \|s_\theta(x)\|)$, $\lambda$ is `--lam`, $\mu$ is `--momentum`, and $\Delta t$ is `--dt`. The resulting vector field and trajectories are plotted and saved to `saved_figure/<taskname>/Pathfollowing.pdf`.
+Loads `saved_model/<taskname>/score.pth` and `saved_model/<taskname>/tangent.pth` and integrates agent trajectories under the normalized combined guiding vector field. The resulting vector field and trajectories are plotted and saved to `saved_figure/<taskname>/Pathfollowing.pdf`.
 
 ```bash
 python -m scripts.path_following [OPTIONS]
